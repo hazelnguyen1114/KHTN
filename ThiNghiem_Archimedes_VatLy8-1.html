@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Thí Nghiệm Ảo: Lực Đẩy Archimedes - KNTN 8</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0d9488;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --force-p: #ef4444;
+            --force-fa: #10b981;
+            --force-f: #3b82f6;
+            --force-n: #f59e0b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 20px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-title h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .badge {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-download {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .btn-download:hover {
+            background-color: #059669;
+            transform: translateY(-1px);
+        }
+
+        /* Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        /* Controls */
+        .mode-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .mode-btn {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .val-badge {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #f8fafc;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            background-color: white;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #cbd5e1;
+            outline: none;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        .checkbox-label input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Viz Panel Right */
+        .viz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .simulation-area {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 1100px) {
+            .simulation-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .svg-canvas-wrapper {
+            background: linear-gradient(to bottom, #f1f5f9, #e2e8f0);
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 460px;
+        }
+
+        /* Metrics & Formula Panel */
+        .metrics-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .metric-box {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            background: #f8fafc;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .metric-box.p-box { border-left-color: var(--force-p); }
+        .metric-box.fa-box { border-left-color: var(--force-fa); }
+        .metric-box.f-box { border-left-color: var(--force-f); }
+        .metric-box.n-box { border-left-color: var(--force-n); }
+
+        .metric-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .metric-val {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        /* Formula Box */
+        .formula-card {
+            background: #1e293b;
+            color: white;
+            padding: 18px;
+            border-radius: var(--radius);
+        }
+
+        .formula-card h3 {
+            font-size: 1rem;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .math-eq {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            background: rgba(255,255,255,0.08);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .math-calc {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .highlight-text {
+            color: #facc15;
+            font-weight: bold;
+        }
+
+        /* Dynamic Status Alert */
+        .status-alert {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .status-float { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-sink { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .status-suspended { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+
+        /* Quiz / Knowledge Check Section */
+        .quiz-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .quiz-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .quiz-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        .quiz-feedback {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 6px;
+            display: none;
+        }
+
+        /* SVG styles */
+        .water-surface {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="header-title">
+            <h1>🧪 PHÒNG THÍ NGHIỆM ẢO: LỰC ĐẨY ARCHIMEDES</h1>
+            <p>Môn Khoa Học Tự Nhiên 8 — Chủ đề: Lực đẩy Archimedes & Sự nổi</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="badge">KNTN 8 - STEM</span>
+            <button class="btn-download" onclick="downloadOfflineFile()">
+                📥 Tải File Thí Nghiệm (.html)
+            </button>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- LEFT COLUMN: CONTROLS -->
+        <div class="controls-column">
+            <!-- Mode Selector -->
+            <div class="card">
+                <div class="card-title">🎯 Chế độ Thí nghiệm</div>
+                <div class="mode-selector">
+                    <button class="mode-btn active" id="btnModeMeter" onclick="setMode('meter')">🎣 Móc Lực Kế</button>
+                    <button class="mode-btn" id="btnModeFree" onclick="setMode('free')">🌊 Thả Tự Do</button>
+                </div>
+                <p id="modeDesc" style="font-size: 0.82rem; color: var(--text-muted);">
+                    Điều chỉnh độ nhúng chìm bằng tay để nghiên cứu sự phụ thuộc của lực đẩy $F_A$ vào thể tích phần chìm $V$.
+                </p>
+            </div>
+
+            <!-- Liquid Settings -->
+            <div class="card">
+                <div class="card-title">💧 Chất Lỏng</div>
+                <div class="form-group">
+                    <label>Loại chất lỏng:</label>
+                    <select id="liquidPreset" onchange="onLiquidPresetChange()">
+                        <option value="10000" selected>Nước nguyên chất (10 000 N/m³)</option>
+                        <option value="10300">Nước muối đặc (10 300 N/m³)</option>
+                        <option value="8000">Dầu ăn (8 000 N/m³)</option>
+                        <option value="7900">Rượu / Cồn (7 900 N/m³)</option>
+                        <option value="136000">Thủy ngân (136 000 N/m³)</option>
+                        <option value="custom">Tùy chỉnh...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        Trọng lượng riêng $d_{lỏng}$:
+                        <span class="val-badge" id="valDFluid">10000 N/m³</span>
+                    </label>
+                    <input type="range" id="sliderDFluid" min="5000" max="15000" step="100" value="10000" oninput="onLiquidSliderInput()">
+                </div>
+            </div>
+
+            <!-- Object Settings -->
+            <div class="card">
+                <div class="card-title">📦 Vật Thể Chìm / Nổi</div>
+                <div class="form-group">
+                    <label>Vật liệu khối:</label>
+                    <select id="objectPreset" onchange="onObjectPresetChange()">
+                        <option value="27000" selected>Khối Nhôm (27 000 N/m³)</option>
+                        <option value="78000">Khối Sắt (78 000 N/m³)</option>
+                        <option value="6000">Khối Gỗ (6 000 N/m³)</option>
+                        <option value="9000">Khối Nhựa Plastic (9 000 N/m³)</option>
+                        <option value="9200">Khối Nước Đá (9 200 N/m³)</option>
+                        <option value="custom">Tùy chỉnh...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        Trọng lượng riêng $d_{vật}$:
+                        <span class="val-badge" id="valDObj">27000 N/m³</span>
+                    </label>
+                    <input type="range" id="sliderDObj" min="2000" max="80000" step="500" value="27000" oninput="onObjectSliderInput()">
+                </div>
+                <div class="form-group">
+                    <label>
+                        Thể tích toàn phần $V_{vật}$:
+                        <span class="val-badge" id="valVObj">500 cm³</span>
+                    </label>
+                    <input type="range" id="sliderVObj" min="100" max="1000" step="50" value="500" oninput="updateAll()">
+                </div>
+                
+                <!-- Submerged Slider (Meter mode only) -->
+                <div class="form-group" id="submergedSliderGroup">
+                    <label>
+                        Tỷ lệ chìm trong nước:
+                        <span class="val-badge" id="valSubmergedPct">50%</span>
+                    </label>
+                    <input type="range" id="sliderSubmerged" min="0" max="100" step="5" value="50" oninput="updateAll()">
+                </div>
+            </div>
+
+            <!-- View Options -->
+            <div class="card">
+                <div class="card-title">⚙️ Hiển Thị</div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chkVectors" checked onchange="updateAll()">
+                        Hiển thị các Mũi tên Vector lực
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chkGrid" checked onchange="updateAll()">
+                        Hiển thị vạch chia mực nước bình
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chkMath" checked onchange="updateAll()">
+                        Hiển thị các bước giải thích công thức
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SIMULATION & MATH -->
+        <div class="viz-container">
+            <!-- Simulation Top Area -->
+            <div class="simulation-area">
+                <!-- Interactive SVG Canvas -->
+                <div class="svg-canvas-wrapper">
+                    <svg id="simSvg" width="480" height="460" viewBox="0 0 480 460">
+                        <defs>
+                            <!-- Arrow Markers -->
+                            <marker id="arrowP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+                            </marker>
+                            <marker id="arrowFa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+                            </marker>
+                            <marker id="arrowF" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
+                            </marker>
+                            <marker id="arrowN" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+                            </marker>
+                            
+                            <!-- Liquid Gradient -->
+                            <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.85"/>
+                            </linearGradient>
+
+                            <!-- Glass Beaker Gradient -->
+                            <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+                                <stop offset="20%" stop-color="#ffffff" stop-opacity="0.1"/>
+                                <stop offset="80%" stop-color="#ffffff" stop-opacity="0.1"/>
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Stand / Support structure -->
+                        <rect x="20" y="10" width="160" height="12" fill="#475569" rx="3" />
+                        <rect x="30" y="22" width="10" height="420" fill="#64748b" />
+                        <rect x="15" y="435" width="220" height="15" fill="#334155" rx="2" />
+                        <rect x="30" y="35" width="120" height="8" fill="#475569" rx="2" />
+
+                        <!-- Spring Scale (Lực Kế) -->
+                        <g id="springScaleGroup">
+                            <rect x="135" y="43" width="30" height="90" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" rx="4" />
+                            <rect x="145" y="48" width="10" height="80" fill="#e2e8f0" rx="2"/>
+                            <!-- Spring -->
+                            <path id="svgSpring" d="M 150 50 L 150 80" stroke="#475569" stroke-width="2" fill="none" />
+                            <!-- Indicator needle -->
+                            <line id="svgNeedle" x1="140" y1="70" x2="160" y2="70" stroke="#ef4444" stroke-width="3" />
+                            <!-- Scale markings -->
+                            <line x1="160" y1="50" x2="163" y2="50" stroke="#64748b" stroke-width="1.5"/>
+                            <line x1="160" y1="70" x2="165" y2="70" stroke="#64748b" stroke-width="1.5"/>
+                            <line x1="160" y1="90" x2="165" y2="90" stroke="#64748b" stroke-width="1.5"/>
+                            <line x1="160" y1="110" x2="163" y2="110" stroke="#64748b" stroke-width="1.5"/>
+                            <!-- Text Label on Scale -->
+                            <text x="150" y="40" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">LỰC KẾ</text>
+                            <text id="svgScaleText" x="150" y="148" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">0.00 N</text>
+                        </g>
+
+                        <!-- Hanging Wire -->
+                        <line id="svgWire" x1="150" y1="133" x2="150" y2="240" stroke="#334155" stroke-width="1.5" stroke-dasharray="3,2" />
+
+                        <!-- Beaker / Container -->
+                        <g id="beakerGroup">
+                            <!-- Liquid body -->
+                            <rect id="svgLiquid" x="220" y="220" width="220" height="210" fill="url(#liquidGrad)" rx="0" />
+                            <!-- Water surface line -->
+                            <line id="svgWaterSurface" x1="220" y1="220" x2="440" y2="220" stroke="#0284c7" stroke-width="3" />
+                            <!-- Glass Wall -->
+                            <path d="M 215 170 L 215 435 L 445 435 L 445 170" fill="url(#glassGrad)" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round" />
+                            <path d="M 210 170 L 220 170" stroke="#94a3b8" stroke-width="4" />
+                            <path d="M 440 170 L 450 170" stroke="#94a3b8" stroke-width="4" />
+
+                            <!-- Graduations grid lines on beaker -->
+                            <g id="beakerGrid" opacity="0.8">
+                                <line x1="215" y1="200" x2="230" y2="200" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="235" y="204" font-size="10" fill="#64748b">1000ml</text>
+                                <line x1="215" y1="250" x2="230" y2="250" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="235" y="254" font-size="10" fill="#64748b">750ml</text>
+                                <line x1="215" y1="300" x2="230" y2="300" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="235" y="304" font-size="10" fill="#64748b">500ml</text>
+                                <line x1="215" y1="350" x2="230" y2="350" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="235" y="354" font-size="10" fill="#64748b">250ml</text>
+                            </g>
+                        </g>
+
+                        <!-- Submerged Object -->
+                        <g id="svgObjectGroup">
+                            <rect id="svgObject" x="280" y="240" width="100" height="100" fill="#cbd5e1" stroke="#334155" stroke-width="2.5" rx="4" />
+                            <!-- Submerged portion highlight -->
+                            <rect id="svgObjectSubmerged" x="280" y="260" width="100" height="80" fill="#0284c7" fill-opacity="0.3" rx="0" />
+                            <text id="svgObjLabel" x="330" y="295" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">VẬT THỂ</text>
+                        </g>
+
+                        <!-- Force Vectors -->
+                        <g id="svgVectorsGroup">
+                            <!-- Gravity P (Red arrow down) -->
+                            <line id="vecP" x1="330" y1="290" x2="330" y2="370" stroke="#ef4444" stroke-width="3.5" marker-end="url(#arrowP)" />
+                            <text id="labelP" x="338" y="365" font-size="12" font-weight="bold" fill="#ef4444">P = 13.5 N</text>
+
+                            <!-- Archimedes Fa (Green arrow up) -->
+                            <line id="vecFa" x1="330" y1="290" x2="330" y2="210" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowFa)" />
+                            <text id="labelFa" x="338" y="220" font-size="12" font-weight="bold" fill="#10b981">Fa = 2.5 N</text>
+
+                            <!-- Tension / Meter Force F_lk (Blue arrow up) -->
+                            <line id="vecF" x1="150" y1="180" x2="150" y2="140" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrowF)" />
+
+                            <!-- Normal force N (Bottom support arrow up) -->
+                            <line id="vecN" x1="330" y1="430" x2="330" y2="390" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arrowN)" visibility="hidden" />
+                            <text id="labelN" x="338" y="410" font-size="12" font-weight="bold" fill="#f59e0b" visibility="hidden">N = 0.0 N</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Numerical Cards Column -->
+                <div class="metrics-column">
+                    <div class="metric-box p-box">
+                        <div class="metric-title">1. Trọng lượng của vật (P)</div>
+                        <div class="metric-val" id="textPVal">13.50 N</div>
+                    </div>
+
+                    <div class="metric-box fa-box">
+                        <div class="metric-title">2. Lực đẩy Archimedes (F<sub>A</sub>)</div>
+                        <div class="metric-val" id="textFaVal">2.50 N</div>
+                    </div>
+
+                    <div class="metric-box f-box" id="metricBoxSecondary">
+                        <div class="metric-title" id="textSecondaryTitle">3. Số chỉ lực kế (F = P - F<sub>A</sub>)</div>
+                        <div class="metric-val" id="textSecondaryVal">11.00 N</div>
+                    </div>
+
+                    <div class="metric-box" style="border-left-color: #8b5cf6;">
+                        <div class="metric-title">4. Thể tích chìm (V<sub>chìm</sub>)</div>
+                        <div class="metric-val" id="textVsubVal">250 cm³</div>
+                    </div>
+
+                    <div id="statusAlert" class="status-alert status-sink">
+                        <span>⚠️ Trạng thái: Vật bị chìm hoàn toàn</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Math Calculation Step-by-Step -->
+            <div class="card formula-card" id="cardMathFormula">
+                <h3>🧮 Bảng Tính Chi Tiết Theo Công Thức KNTN 8</h3>
+                <div class="math-eq">
+                    F<sub>A</sub> = d<sub>lỏng</sub> × V<sub>chìm</sub>
+                </div>
+                <div class="math-calc" id="mathBreakdown">
+                    <!-- Dynamic details inserted here -->
+                </div>
+            </div>
+
+            <!-- Mini Quiz / STEM Tasks -->
+            <div class="card">
+                <div class="card-title">💡 Thử Thách & Câu Hỏi Ôn Tập</div>
+                <div class="quiz-section">
+                    <div class="quiz-card">
+                        <h4>Q1: Muốn làm tăng lực đẩy Archimedes F<sub>A</sub> lên vật, em cần làm gì?</h4>
+                        <button class="quiz-opt" onclick="checkQuiz(this, false, 'Sai rồi! Thay đổi khối lượng vật không đổi V chìm thì F_A giữ nguyên.')">A. Tăng khối lượng của vật</button>
+                        <button class="quiz-opt" onclick="checkQuiz(this, true, 'Chính xác! F_A = d * V_chìm. Khi tăng thể tích phần chìm V thì F_A tăng.')">B. Nhúng vật chìm sâu hơn (tăng V<sub>chìm</sub>)</button>
+                        <button class="quiz-opt" onclick="checkQuiz(this, false, 'Sai rồi! Giảm trọng lượng riêng chất lỏng d sẽ làm giảm F_A.')">C. Dùng chất lỏng có d nhỏ hơn</button>
+                        <div class="quiz-feedback"></div>
+                    </div>
+
+                    <div class="quiz-card">
+                        <h4>Q2: Khi một vật nổi cân bằng trên mặt nước thì lực đẩy F<sub>A</sub> so với trọng lượng P là:</h4>
+                        <button class="quiz-opt" onclick="checkQuiz(this, false, 'Sai! Nếu F_A > P vật sẽ tiếp tục bị đẩy lên cho tới khi F_A = P.')">A. F<sub>A</sub> lớn hơn P</button>
+                        <button class="quiz-opt" onclick="checkQuiz(this, true, 'Đúng! Khi vật nổi cân bằng trên mặt chất lỏng thì F_A = P.')">B. F<sub>A</sub> bằng đúng P</button>
+                        <button class="quiz-opt" onclick="checkQuiz(this, false, 'Sai! Nếu F_A < P vật sẽ bị chìm xuống đáy.')">C. F<sub>A</sub> nhỏ hơn P</button>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // State Variables
+    let currentMode = 'meter'; // 'meter' or 'free'
+    
+    // Elements
+    const sliderDFluid = document.getElementById('sliderDFluid');
+    const sliderDObj = document.getElementById('sliderDObj');
+    const sliderVObj = document.getElementById('sliderVObj');
+    const sliderSubmerged = document.getElementById('sliderSubmerged');
+    
+    const valDFluid = document.getElementById('valDFluid');
+    const valDObj = document.getElementById('valDObj');
+    const valVObj = document.getElementById('valVObj');
+    const valSubmergedPct = document.getElementById('valSubmergedPct');
+
+    const liquidPreset = document.getElementById('liquidPreset');
+    const objectPreset = document.getElementById('objectPreset');
+
+    const submergedSliderGroup = document.getElementById('submergedSliderGroup');
+    const btnModeMeter = document.getElementById('btnModeMeter');
+    const btnModeFree = document.getElementById('btnModeFree');
+    const modeDesc = document.getElementById('modeDesc');
+
+    // SVG elements
+    const svgLiquid = document.getElementById('svgLiquid');
+    const svgWaterSurface = document.getElementById('svgWaterSurface');
+    const svgObject = document.getElementById('svgObject');
+    const svgObjectSubmerged = document.getElementById('svgObjectSubmerged');
+    const svgObjLabel = document.getElementById('svgObjLabel');
+    const svgSpring = document.getElementById('svgSpring');
+    const svgNeedle = document.getElementById('svgNeedle');
+    const svgWire = document.getElementById('svgWire');
+    const springScaleGroup = document.getElementById('springScaleGroup');
+    const svgScaleText = document.getElementById('svgScaleText');
+
+    const vecP = document.getElementById('vecP');
+    const vecFa = document.getElementById('vecFa');
+    const vecN = document.getElementById('vecN');
+    const labelP = document.getElementById('labelP');
+    const labelFa = document.getElementById('labelFa');
+    const labelN = document.getElementById('labelN');
+
+    const textPVal = document.getElementById('textPVal');
+    const textFaVal = document.getElementById('textFaVal');
+    const textSecondaryTitle = document.getElementById('textSecondaryTitle');
+    const textSecondaryVal = document.getElementById('textSecondaryVal');
+    const metricBoxSecondary = document.getElementById('metricBoxSecondary');
+    const textVsubVal = document.getElementById('textVsubVal');
+    const statusAlert = document.getElementById('statusAlert');
+    const mathBreakdown = document.getElementById('mathBreakdown');
+
+    // Preset handlers
+    function onLiquidPresetChange() {
+        const val = liquidPreset.value;
+        if (val !== 'custom') {
+            sliderDFluid.value = val;
+        }
+        valDFluid.innerText = `${sliderDFluid.value} N/m³`;
+        updateAll();
+    }
+
+    function onLiquidSliderInput() {
+        liquidPreset.value = 'custom';
+        valDFluid.innerText = `${sliderDFluid.value} N/m³`;
+        updateAll();
+    }
+
+    function onObjectPresetChange() {
+        const val = objectPreset.value;
+        if (val !== 'custom') {
+            sliderDObj.value = val;
+        }
+        valDObj.innerText = `${sliderDObj.value} N/m³`;
+        updateAll();
+    }
+
+    function onObjectSliderInput() {
+        objectPreset.value = 'custom';
+        valDObj.innerText = `${sliderDObj.value} N/m³`;
+        updateAll();
+    }
+
+    function setMode(mode) {
+        currentMode = mode;
+        if (mode === 'meter') {
+            btnModeMeter.classList.add('active');
+            btnModeFree.classList.remove('active');
+            submergedSliderGroup.style.display = 'block';
+            springScaleGroup.style.display = 'block';
+            svgWire.style.display = 'block';
+            modeDesc.innerText = 'Điều chỉnh độ nhúng chìm bằng tay để nghiên cứu sự phụ thuộc của lực đẩy F_A vào thể tích phần chìm V.';
+            textSecondaryTitle.innerHTML = '3. Số chỉ lực kế (F = P - F<sub>A</sub>)';
+            metricBoxSecondary.className = 'metric-box f-box';
+        } else {
+            btnModeFree.classList.add('active');
+            btnModeMeter.classList.remove('active');
+            submergedSliderGroup.style.display = 'none';
+            springScaleGroup.style.display = 'none';
+            svgWire.style.display = 'none';
+            modeDesc.innerText = 'Thả tự do vật vào chất lỏng. Vật tự động nổi, lơ lửng hoặc chìm hẳn dựa trên so sánh d_vật và d_lỏng.';
+            textSecondaryTitle.innerHTML = '3. Phản lực của đáy bình (N)';
+            metricBoxSecondary.className = 'metric-box n-box';
+        }
+        updateAll();
+    }
+
+    function updateAll() {
+        const d_fluid = parseFloat(sliderDFluid.value); // N/m3
+        const d_obj = parseFloat(sliderDObj.value); // N/m3
+        const V_obj_cm3 = parseFloat(sliderVObj.value); // cm3
+        const V_obj_m3 = V_obj_cm3 / 1000000.0; // m3
+
+        valDFluid.innerText = `${d_fluid.toLocaleString('vi-VN')} N/m³`;
+        valDObj.innerText = `${d_obj.toLocaleString('vi-VN')} N/m³`;
+        valVObj.innerText = `${V_obj_cm3} cm³`;
+
+        // Calculate Gravity Weight P
+        const P = d_obj * V_obj_m3; // N
+
+        // Maximum possible buoyant force if fully submerged
+        const Fa_max = d_fluid * V_obj_m3; // N
+
+        let pctSubmerged = 0;
+        let F_meter = 0;
+        let N_bottom = 0;
+        let statusText = '';
+        let statusClass = '';
+
+        if (currentMode === 'meter') {
+            pctSubmerged = parseFloat(sliderSubmerged.value);
+            valSubmergedPct.innerText = `${pctSubmerged}%`;
+            
+            const V_sub_m3 = V_obj_m3 * (pctSubmerged / 100.0);
+            const Fa = d_fluid * V_sub_m3;
+            F_meter = Math.max(0, P - Fa);
+
+            statusText = `Đang treo lực kế (Độ chìm: ${pctSubmerged}%)`;
+            statusClass = 'status-suspended';
+            
+            renderPhysics(P, Fa, F_meter, 0, pctSubmerged, V_sub_m3, V_obj_cm3, d_fluid, d_obj, statusText, statusClass);
+        } else {
+            // Free Float Mode
+            if (d_obj < d_fluid) {
+                // Floating partially
+                pctSubmerged = (d_obj / d_fluid) * 100;
+                if (pctSubmerged > 100) pctSubmerged = 100;
+                const V_sub_m3 = V_obj_m3 * (pctSubmerged / 100.0);
+                const Fa = d_fluid * V_sub_m3; // Equals P when floating
+                statusText = `🌊 Vật nổi cân bằng trên mặt chất lỏng (${pctSubmerged.toFixed(1)}% thể tích bị chìm)`;
+                statusClass = 'status-float';
+                renderPhysics(P, Fa, 0, 0, pctSubmerged, V_sub_m3, V_obj_cm3, d_fluid, d_obj, statusText, statusClass);
+            } else if (Math.abs(d_obj - d_fluid) < 1e-3) {
+                // Suspended inside fluid
+                pctSubmerged = 100;
+                const V_sub_m3 = V_obj_m3;
+                const Fa = Fa_max;
+                statusText = `🎈 Vật lơ lửng ở bất kỳ vị trí nào trong chất lỏng (d_vật = d_lỏng)`;
+                statusClass = 'status-suspended';
+                renderPhysics(P, Fa, 0, 0, 100, V_sub_m3, V_obj_cm3, d_fluid, d_obj, statusText, statusClass);
+            } else {
+                // Sinks to bottom
+                pctSubmerged = 100;
+                const V_sub_m3 = V_obj_m3;
+                const Fa = Fa_max;
+                N_bottom = P - Fa;
+                statusText = `⚓ Vật chìm hoàn toàn xuống đáy bình (d_vật > d_lỏng)`;
+                statusClass = 'status-sink';
+                renderPhysics(P, Fa, 0, N_bottom, 100, V_sub_m3, V_obj_cm3, d_fluid, d_obj, statusText, statusClass);
+            }
+        }
+    }
+
+    function renderPhysics(P, Fa, F_meter, N_bottom, pctSubmerged, V_sub_m3, V_obj_cm3, d_fluid, d_obj, statusText, statusClass) {
+        const V_sub_cm3 = V_obj_cm3 * (pctSubmerged / 100.0);
+
+        // Update Text Display
+        textPVal.innerText = `${P.toFixed(2)} N`;
+        textFaVal.innerText = `${Fa.toFixed(2)} N`;
+        
+        if (currentMode === 'meter') {
+            textSecondaryVal.innerText = `${F_meter.toFixed(2)} N`;
+            svgScaleText.innerText = `${F_meter.toFixed(2)} N`;
+        } else {
+            textSecondaryVal.innerText = `${N_bottom.toFixed(2)} N`;
+        }
+        
+        textVsubVal.innerText = `${V_sub_cm3.toFixed(1)} cm³`;
+
+        // Update Alert
+        statusAlert.className = `status-alert ${statusClass}`;
+        statusAlert.innerHTML = statusText;
+
+        // Visual Geometry in SVG
+        const beakerBottomY = 430;
+        const liquidTopY_base = 230;
+        
+        // Water level rises slightly with submerged volume
+        const liquidRise = (V_sub_cm3 / 1000.0) * 15; // px displacement
+        const currentLiquidY = liquidTopY_base - liquidRise;
+        
+        svgLiquid.setAttribute('y', currentLiquidY);
+        svgLiquid.setAttribute('height', beakerBottomY - currentLiquidY);
+        svgWaterSurface.setAttribute('y1', currentLiquidY);
+        svgWaterSurface.setAttribute('y2', currentLiquidY);
+
+        // Cube object sizing
+        const objSize = 70 + (V_obj_cm3 / 1000.0) * 40; // 70px to 110px
+        const objWidth = objSize;
+        const objHeight = objSize;
+        const objX = 330 - objWidth / 2;
+
+        let objY = 250; // default
+
+        if (currentMode === 'meter') {
+            // Position based on submerged percentage slider
+            const submergedH = (pctSubmerged / 100.0) * objHeight;
+            objY = currentLiquidY - (objHeight - submergedH);
+        } else {
+            if (pctSubmerged < 100) {
+                // Floating on surface
+                const submergedH = (pctSubmerged / 100.0) * objHeight;
+                objY = currentLiquidY - (objHeight - submergedH);
+            } else if (N_bottom > 0) {
+                // Sunk to bottom
+                objY = beakerBottomY - objHeight;
+            } else {
+                // Floating suspended in middle
+                objY = currentLiquidY + (beakerBottomY - currentLiquidY - objHeight) / 2;
+            }
+        }
+
+        // Clamp objY so it doesn't go above top or below bottom
+        if (objY > beakerBottomY - objHeight) objY = beakerBottomY - objHeight;
+
+        svgObject.setAttribute('x', objX);
+        svgObject.setAttribute('y', objY);
+        svgObject.setAttribute('width', objWidth);
+        svgObject.setAttribute('height', objHeight);
+
+        // Object color based on material
+        if (d_obj < 8000) svgObject.setAttribute('fill', '#fde047'); // Wood yellow
+        else if (d_obj < 10000) svgObject.setAttribute('fill', '#cbd5e1'); // Ice / Plastic grey
+        else if (d_obj < 30000) svgObject.setAttribute('fill', '#94a3b8'); // Aluminium
+        else svgObject.setAttribute('fill', '#475569'); // Iron dark
+
+        // Submerged portion rectangle overlay inside object
+        const submergedTopY = Math.max(objY, currentLiquidY);
+        const submergedH = Math.max(0, (objY + objHeight) - submergedTopY);
+
+        svgObjectSubmerged.setAttribute('x', objX);
+        svgObjectSubmerged.setAttribute('y', submergedTopY);
+        svgObjectSubmerged.setAttribute('width', objWidth);
+        svgObjectSubmerged.setAttribute('height', submergedH);
+
+        // Object Label Position
+        svgObjLabel.setAttribute('x', 330);
+        svgObjLabel.setAttribute('y', objY + objHeight / 2 + 4);
+
+        // Spring balance wire animation
+        const wireEndY = objY;
+        svgWire.setAttribute('y2', wireEndY);
+        
+        // Spring coil stretch
+        const springLength = 30 + F_meter * 3;
+        svgSpring.setAttribute('d', `M 150 50 L 150 ${50 + springLength}`);
+        svgNeedle.setAttribute('y1', 50 + springLength);
+        svgNeedle.setAttribute('y2', 50 + springLength);
+
+        // Vectors Rendering
+        const showVectors = document.getElementById('chkVectors').checked;
+        const vecGroup = document.getElementById('svgVectorsGroup');
+        vecGroup.style.display = showVectors ? 'block' : 'none';
+
+        if (showVectors) {
+            const centerX = 330;
+            const centerY = objY + objHeight / 2;
+
+            // Scale vector length: 1 N = 10px length
+            const scaleP = Math.min(120, P * 8);
+            const scaleFa = Math.min(120, Fa * 8);
+            const scaleN = Math.min(120, N_bottom * 8);
+
+            // Gravity P (down)
+            vecP.setAttribute('x1', centerX);
+            vecP.setAttribute('y1', centerY);
+            vecP.setAttribute('x2', centerX);
+            vecP.setAttribute('y2', centerY + scaleP);
+            labelP.setAttribute('x', centerX + 10);
+            labelP.setAttribute('y', centerY + scaleP / 2);
+            labelP.textContent = `P = ${P.toFixed(2)} N`;
+
+            // Archimedes Fa (up)
+            vecFa.setAttribute('x1', centerX);
+            vecFa.setAttribute('y1', centerY);
+            vecFa.setAttribute('x2', centerX);
+            vecFa.setAttribute('y2', centerY - scaleFa);
+            labelFa.setAttribute('x', centerX + 10);
+            labelFa.setAttribute('y', centerY - scaleFa / 2);
+            labelFa.textContent = `Fa = ${Fa.toFixed(2)} N`;
+
+            // Normal N (up from bottom)
+            if (N_bottom > 0.05) {
+                vecN.setAttribute('visibility', 'visible');
+                labelN.setAttribute('visibility', 'visible');
+                vecN.setAttribute('x1', centerX);
+                vecN.setAttribute('y1', beakerBottomY);
+                vecN.setAttribute('x2', centerX);
+                vecN.setAttribute('y2', beakerBottomY - scaleN);
+                labelN.setAttribute('x', centerX - 75);
+                labelN.setAttribute('y', beakerBottomY - scaleN / 2);
+                labelN.textContent = `N = ${N_bottom.toFixed(2)} N`;
+            } else {
+                vecN.setAttribute('visibility', 'hidden');
+                labelN.setAttribute('visibility', 'hidden');
+            }
+        }
+
+        // Show Grid
+        const showGrid = document.getElementById('chkGrid').checked;
+        document.getElementById('beakerGrid').style.display = showGrid ? 'block' : 'none';
+
+        // Math Breakdown Box Output
+        const showMath = document.getElementById('chkMath').checked;
+        document.getElementById('cardMathFormula').style.display = showMath ? 'block' : 'none';
+
+        if (showMath) {
+            mathBreakdown.innerHTML = `
+                <div>• <b>Thể tích phần chìm:</b> V<sub>chìm</sub> = ${V_sub_cm3.toFixed(1)} cm³ = <b>${V_sub_m3.toFixed(7)} m³</b></div>
+                <div>• <b>Trọng lượng riêng chất lỏng:</b> d<sub>lỏng</sub> = <b>${d_fluid.toLocaleString('vi-VN')} N/m³</b></div>
+                <div>• <b>Tính Lực đẩy Archimedes:</b> F<sub>A</sub> = d<sub>lỏng</sub> × V<sub>chìm</sub> = ${d_fluid.toLocaleString('vi-VN')} × ${V_sub_m3.toFixed(7)} = <span class="highlight-text">${Fa.toFixed(2)} N</span></div>
+                <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.2);">
+                    • <b>Trọng lượng khối vật:</b> P = d<sub>vật</sub> × V<sub>vật</sub> = ${d_obj.toLocaleString('vi-VN')} × ${(V_obj_cm3/1e6).toFixed(7)} = <b>${P.toFixed(2)} N</b>
+                    <br>• <b>So sánh điều kiện:</b> ${P > Fa ? `P (${P.toFixed(2)}N) > F<sub>A</sub> (${Fa.toFixed(2)}N) ➔ Vật có xu hướng chìm xuống.` : `F<sub>A</sub> (${Fa.toFixed(2)}N) = P (${P.toFixed(2)}N) ➔ Vật nổi cân bằng.`}
+                </div>
+            `;
+        }
+    }
+
+    // Quiz evaluation
+    function checkQuiz(btn, isCorrect, explanation) {
+        const parent = btn.parentElement;
+        const feedback = parent.querySelector('.quiz-feedback');
+        feedback.style.display = 'block';
+        feedback.style.color = isCorrect ? '#16a34a' : '#dc2626';
+        feedback.innerHTML = (isCorrect ? '✅ ' : '❌ ') + explanation;
+    }
+
+    // Download Function for Offline Use
+    function downloadOfflineFile() {
+        const htmlDoc = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'ThiNghiem_Archimedes_VatLy8.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Initialize on page load
+    window.onload = function() {
+        updateAll();
+    };
+</script>
+
+</body>
+</html>
